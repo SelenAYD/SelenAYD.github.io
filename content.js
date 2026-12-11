@@ -12,13 +12,23 @@ const CIMG={
 };
 
 /* ---- Sertifikalar, proje etiketleri, ana metinler (D) ---- */
+CIMG.iha=[["cert-iha-pilot.jpg","İnsansız Hava Aracı Ticari Pilot Sertifikası (İHA-0 / İHA-1)"],["cert-iha-radyo.jpg","Radyo ve Haberleşme Eğitim Sertifikası"]];
+CIMG.c2=[["cert-mentora-c2.jpg","Mentora College: C2 Language Training"]];
+CIMG.aya=[["cert-ankaref-girisimcilik-iot.jpg","Girişimcilik ve IoT Semineri"]];
+CIMG.matlab=[["cert-matlab-onramp.jpg","MATLAB Onramp (MathWorks)"]];
+CIMG.tgv=[["cert-tgv-oryantasyon.jpg","Toplum Gönüllüleri Vakfı: Toplum Gönüllülüğü Oryantasyonu"]];
+CIMG.agile=[["cert-agile-101.jpg","Agile 101 (Pupilica, Softtech)"]];
 const CERTS=[
 {t:"gis",m:"ABZ",d:"17.07.2026",g:"abz",h:"Expert, Distributor and Service & Maintenance Training",o:"ABZ Innovation",n:{tr:"5 sertifika: C, L ve M serisi İHA’lar, distribütör, servis ve bakım. Budapeşte, Macaristan",en:"5 certificates: C, L and M-Series drones, distributor, service and maintenance. Budapest, Hungary"}},
-{t:"gis",m:"İHA",d:"11.2025",h:"Commercial UAV Pilot License (İHA-1)",o:"Özel SoleilSky İnsansız Hava Aracı Pilotu Yetiştirme Kursu"},
+{t:"gis",m:"İHA",d:"20–25.11.2025",g:"iha",h:"İnsansız Hava Aracı Ticari Pilot Sertifikası (İHA-0 / İHA-1)",o:"Özel SoleilSky İnsansız Hava Aracı (Drone) Pilotu Yetiştirme Kursu",n:{tr:"İHA-0: 4 kg’a, İHA-1: 25 kg’a kadar. Radyo ve Haberleşme Eğitim Sertifikası ile birlikte (2 belge)",en:"UAV-0 up to 4 kg, UAV-1 up to 25 kg. Includes the Radio and Communication Training certificate (2 documents)"}},
 {t:"gis",m:"BTK",d:"06.05.2025",g:"btk",h:"Postgis ile Coğrafi Veri Saklama, Sorgulama ve Analizler",o:"BTK Akademi",n:{tr:"Çevrim içi eğitim, katılım sertifikası",en:"Online course, certificate of participation"}},
-{t:"biz",m:"IGEA",d:"15–17.08.2022",g:"igea",h:"Leadership, Teams and Collaboration Training",o:"IGEA, YES Training Programme",n:{tr:"Katılım sertifikası, Bursa",en:"Certificate of participation, Bursa"}},
-{t:"all",m:"AI",d:"2021",g:"ai",h:"TR AI WEEK 2021: SAP’nin Yapay Zeka Çalışmaları ve Akıllı Süreçler Yaratmak",o:"Türkiye Yapay Zeka İnisiyatifi (TRAI)",n:{tr:"SAP eğitimi, katılım sertifikası",en:"SAP training, certificate of participation"}},
-{t:"biz",m:"AYA",h:"Girişimcilik ve IOt Semineri",o:"ANADOLU Yetenek Akademisi (AYA)"}];
+{t:"gis",m:"MAT",d:"05.02.2025",g:"matlab",h:"MATLAB Onramp",o:"MathWorks Training Services",n:{tr:"Kendi hızında eğitimin %100’ü tamamlandı",en:"100% of the self-paced course completed"}},
+{x:1,t:"biz",m:"AGL",d:"04.05.2025",g:"agile",h:"Agile 101",o:"Pupilica, Softtech",n:{tr:"Katılım sertifikası",en:"Certificate of participation"}},
+{x:1,t:"biz",m:"IGEA",d:"15–17.08.2022",g:"igea",h:"Leadership, Teams and Collaboration Training",o:"IGEA, YES Training Programme",n:{tr:"Katılım sertifikası, Bursa",en:"Certificate of participation, Bursa"}},
+{x:1,t:"biz",m:"TGV",d:"16.04.2022",g:"tgv",h:"Toplum Gönüllülüğü Oryantasyonu",o:"Toplum Gönüllüleri Vakfı",n:{tr:"Katılım belgesi",en:"Certificate of participation"}},
+{x:1,t:"biz",m:"AYA",d:"01.03.2022",g:"aya",h:"Girişimcilik ve IoT Semineri",o:"Ankaref Yetenek Akademisi",n:{tr:"Katılım sertifikası",en:"Certificate of participation"}},
+{x:1,t:"all",m:"AI",d:"2021",g:"ai",h:"TR AI WEEK 2021: SAP’nin Yapay Zeka Çalışmaları ve Akıllı Süreçler Yaratmak",o:"Türkiye Yapay Zeka İnisiyatifi (TRAI)",n:{tr:"SAP eğitimi, katılım sertifikası",en:"SAP training, certificate of participation"}},
+{t:"all",m:"EN",d:"24.03 – 02.06.2018",g:"c2",h:"C2 Language Training",o:"Mentora College, Bursa",n:{tr:"İngilizce dil eğitimi sertifikası",en:"English language training certificate"}}];
 const TECH={tr:[["GNSS","ASELSAN"],["Pix4D","Agisoft","DSM / DTM"],["LiDAR","TerraScan","Fotogrametri"],["Arazi ölçümü","Hakediş"],["PostgreSQL","PostGIS","SQL"],["Teklif","Fiyatlandırma"]],en:[["GNSS","ASELSAN"],["Pix4D","Agisoft","DSM / DTM"],["LiDAR","TerraScan","Photogrammetry"],["Field survey","Progress payments"],["PostgreSQL","PostGIS","SQL"],["Proposals","Pricing"]]};
 const D={
 tr:{
@@ -53,7 +63,7 @@ proj:[
 skills:[["gis","Harita ve CBS","ArcGIS Pro, QGIS, PostgreSQL/PostGIS, GNSS, LiDAR, TerraScan, Pix4D, Agisoft"],
 ["gis","Kod ve veri","Python, OpenCV, MATLAB, SQL, Node.js, HTML/CSS"],
 ["biz","İş ve proje","Teklif hazırlama, Uluslararası iş ortaklığı, AR-GE koordinasyonu, Paydaş yönetimi, Lojistik"],
-["all","Diller ve lisans","Türkçe (ana dil), İngilizce (C1), Almanca (başlangıç), İHA-1 Ticari Pilot"]],
+["all","Diller ve lisans","Türkçe (ana dil), İngilizce (akıcı, Mentora C2 eğitimi), Almanca (başlangıç), İHA-0/İHA-1 Ticari Pilot"]],
 edu:[{when:"2020 – 2025",h:"Harita (Geomatik) Mühendisliği, Lisans",o:"Hacettepe Üniversitesi · %100 İngilizce",li:["Genel not ortalaması [[2,93 / 4,00]]"]},
 {when:"2023 – 2024",h:"Jeodezi ve Kartografya, Erasmus (6 ay)",o:"Varşova Teknoloji Üniversitesi",li:["[[Fotogrametri, görüntü işleme ve LiDAR]] veri işleme"]}]},
 en:{
@@ -88,7 +98,7 @@ proj:[
 skills:[["gis","Mapping and GIS","ArcGIS Pro, QGIS, PostgreSQL/PostGIS, GNSS, LiDAR, TerraScan, Pix4D, Agisoft"],
 ["gis","Code and data","Python, OpenCV, MATLAB, SQL, Node.js, HTML/CSS"],
 ["biz","Business and project","Proposals, International partnerships, R&D coordination, Stakeholder management, Logistics"],
-["all","Languages and licence","Turkish (native), English (C1), German (beginner), UAV-1 Commercial Pilot"]],
+["all","Languages and licence","Turkish (native), English (fluent, Mentora C2 training), German (beginner), UAV-0/UAV-1 Commercial Pilot"]],
 edu:[{when:"2020 – 2025",h:"BSc Geomatics Engineering",o:"Hacettepe University · 100% English",li:["GPA [[2.93 / 4.00]]"]},
 {when:"2023 – 2024",h:"Geodesy and Cartography, Erasmus (6 months)",o:"Warsaw University of Technology",li:["[[Photogrammetry, image processing and LiDAR]] processing"]}]}
 };

@@ -202,3 +202,14 @@ main{overflow-x:clip}
 @media (prefers-reduced-motion:reduce){.bubble,.pin .ring,.drone .rot{animation:none!important}}
 @media (max-width:760px){header.top strong{display:none}header nav{justify-content:flex-start}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* CV önizleme penceresi */
+.pop.wide .pbox{max-width:52rem}
+.cvprev img{display:block;width:100%;height:auto;border:1px solid var(--bd);border-radius:8px;margin:.4rem 0 .8rem}
+
+/* CV önizleme penceresi */
+.pop.wide .pbox{max-width:50rem}
+.cvprev{display:grid;gap:.8rem;margin:.4rem 0 1rem}
+.cvprev img{width:100%;height:auto;border:1px solid var(--bd);border-radius:6px;box-shadow:0 6px 18px -10px rgba(0,0,0,.4)}
+
+.certmore{grid-column:1/-1;justify-self:center;margin:.2rem 0}

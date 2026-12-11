@@ -1,6 +1,6 @@
 /* Sitenin davranışı: çizimler, harita, açılır pencereler, efektler. Metinler js/content.js içinde. */
 
-let lang="tr",mode="all",counted=false;const open={},LIM=4;
+let lang="tr",mode="all",counted=false,certOpen=false;const open={},LIM=4;
 const $=id=>document.getElementById(id);
 const hl=s=>s.replace(/\[\[(.+?)\]\]/g,"<mark>$1</mark>");
 const off=t=>mode==="all"||t==="all"||t===mode?"":"off";
@@ -22,7 +22,9 @@ $("projList").innerHTML=`<div class="track">${pc}${pc.replace(/<article /g,`<art
 const row=(arr,dir)=>{const ch=arr.map(s=>s[2].split(", ").map(c=>`<span class="chip big ${off(s[0])}">${c}</span>`).join("")).join("");return `<div class="mq"><div class="track2 ${dir}">${ch}${ch.replace(/<span /g,`<span aria-hidden="true" `)}</div></div>`};
 $("skillList").innerHTML=row(d.skills.slice(0,2),"l")+row(d.skills.slice(2),"r");
 $("eduList").innerHTML=d.edu.map((e,i)=>{const g=["hac","war"][i],im=CIMG[g][0];return `<article class="job edu"><div class="eb" data-e="${i}" tabindex="0" role="button"><div class="jh"><div><h3>${e.h}</h3><div class="org">${e.o}</div></div><span class="when">${e.when}</span></div><ul>${e.li.map(l=>`<li><span>${hl(l)}</span></li>`).join("")}</ul><span class="pill">${lang==="tr"?"Detaylar":"Details"} +</span></div><button class="ph" data-g="${g}" aria-label="${lang==="tr"?"Fotoğrafı büyüt":"Enlarge photo"}"><img src="${im[0]}" alt="" loading="lazy" style="object-position:${g==="hac"?"40% 55%":"50% 40%"}"></button></article>`}).join("");
-$("certList").innerHTML=CERTS.map(c=>{const im=c.g?CIMG[c.g]:null;return `<article class="cert ${off(c.t)}${im?" has":""}"${im?` data-g="${c.g}" tabindex="0" role="button" aria-label="${c.h}"`:""}>${im?`<div class="cimg"><img src="${im[0][0]}" alt="" loading="lazy">${im.length>1?`<span class="cnt">${im.length}</span>`:""}</div>`:""}<div class="cr"><span class="mono">${c.m}</span>${c.d?`<span class="when">${c.d}</span>`:""}</div><h3>${c.h}</h3><p class="iss">${c.o}</p>${c.n?`<p class="nt">${c.n[lang]}</p>`:""}</article>`}).join("");
+const certCard=c=>{const im=c.g?CIMG[c.g]:null;return `<article class="cert ${off(c.t)}${im?" has":""}"${im?` data-g="${c.g}" tabindex="0" role="button" aria-label="${c.h}"`:""}>${im?`<div class="cimg"><img src="${im[0][0]}" alt="" loading="lazy">${im.length>1?`<span class="cnt">${im.length}</span>`:""}</div>`:""}<div class="cr"><span class="mono">${c.m}</span>${c.d?`<span class="when">${c.d}</span>`:""}</div><h3>${c.h}</h3><p class="iss">${c.o}</p>${c.n?`<p class="nt">${c.n[lang]}</p>`:""}</article>`};
+const featC=CERTS.filter(c=>!c.x),moreC=CERTS.filter(c=>c.x);
+$("certList").innerHTML=featC.map(certCard).join("")+`<button class="btn certmore" data-certmore="1" aria-expanded="${certOpen}">${certOpen?(lang==="tr"?"Diğer sertifikaları gizle":"Hide other certificates"):(lang==="tr"?`Diğer sertifikalar (${moreC.length})`:`Other certificates (${moreC.length})`)}</button>`+(certOpen?moreC.map(certCard).join(""):"");
 $("lang").textContent=lang==="tr"?"EN":"TR";
 watchNav();renderMap();
 }
@@ -116,19 +118,23 @@ function lbClose(){lb.hidden=true;document.body.style.overflow=""}
 function lbStep(d){lbI=(lbI+d+CIMG[lbG].length)%CIMG[lbG].length;lbShow()}
 lb.addEventListener("click",e=>{const b=e.target.closest("[data-lb]");if(b){const a=b.dataset.lb;if(a==="x")lbClose();else lbStep(a==="n"?1:-1);return}if(e.target===lb||e.target.tagName==="FIGURE")lbClose()});
 addEventListener("keydown",e=>{if(lb.hidden)return;if(e.key==="Escape")lbClose();else if(e.key==="ArrowRight")lbStep(1);else if(e.key==="ArrowLeft")lbStep(-1)});
+$("certList").addEventListener("click",e=>{if(e.target.closest("[data-certmore]")){certOpen=!certOpen;const y=scrollY;render();scrollTo(0,y)}});
 ["certList","eduList"].forEach(id=>{$(id).addEventListener("click",e=>{const c=e.target.closest("[data-g]");if(c)lbOpen(c.dataset.g)});
 $(id).addEventListener("keydown",e=>{const c=e.target.closest("[data-g]");if(c&&(e.key==="Enter"||e.key===" ")){e.preventDefault();lbOpen(c.dataset.g)}})});
 
-const CVS={pd:{file:"Selenay-Aydogdu-CV-Proje-Gelistirme.pdf"},gis:{file:"Selenay-Aydogdu-CV-Harita-CBS.pdf"}};
+const CV={file:"Selenay-Aydogdu-CV.pdf",pages:["cv-onizleme-1.jpg"]};
 const pop=$("pop");
-function popOpen(t,sub,body){$("pt").textContent=t;$("ps").textContent=sub;$("pb").innerHTML=body;pop.hidden=false}
-function popClose(){pop.hidden=true}
+function popOpen(t,sub,body,wide){pop.classList.toggle("wide",!!wide);$("pt").textContent=t;$("ps").textContent=sub;$("pb").innerHTML=body;pop.hidden=false}
+function popClose(){pop.hidden=true;pop.classList.remove("wide")}
 pop.addEventListener("click",e=>{if(e.target===pop||e.target.closest("[data-pop]"))popClose()});
 addEventListener("keydown",e=>{if(!pop.hidden&&e.key==="Escape")popClose()});
 function openEdu(i){const p=EDUPOP[lang][i],d=D[lang].edu[i];popOpen(d.o.split(" · ")[0],p.sub,p.secs.map(x=>`<h4>${x.h}</h4>`+(x.p?`<p>${x.p}</p>`:"")+(x.chips?`<div class="chips">${x.chips.map(y=>`<span class="chip">${y}</span>`).join("")}</div>`:"")+(x.items?`<ul>${x.items.map(y=>`<li>${y}</li>`).join("")}</ul>`:"")).join(""))}
 $("eduList").addEventListener("click",e=>{const b=e.target.closest(".eb");if(b)openEdu(+b.dataset.e)});
 $("eduList").addEventListener("keydown",e=>{const b=e.target.closest(".eb");if(b&&(e.key==="Enter"||e.key===" ")){e.preventDefault();openEdu(+b.dataset.e)}});
-$("cvbtn").addEventListener("click",()=>{const t=lang==="tr";popOpen(t?"CV’mi indir":"Download my CV",t?"İki sürüm var, hedefine göre seç.":"Two versions, pick the one that fits.",`<a class="cta p cvb" href="${CVS.pd.file}" download>${t?"Proje Geliştirme CV’si":"Project Development CV"}</a><a class="cta s cvb" href="${CVS.gis.file}" download>${t?"Harita / CBS CV’si":"Mapping / GIS CV"}</a><p class="nt2">${t?"PDF, Türkçe":"PDF, in Turkish"}</p>`)});
+$("cvbtn").addEventListener("click",()=>{const t=lang==="tr";
+const a=document.createElement("a");a.href=CV.file;a.download="Selenay-Aydogdu-CV.pdf";document.body.appendChild(a);a.click();a.remove();
+popOpen(t?"Özgeçmişim":"My CV",t?"İndirme başladı. Hızlı bir bakış için aşağıdan inceleyebilirsin. (Türkçe)":"Download started. Quick preview below. (in Turkish)",
+`<div class="cvprev">${CV.pages.map(p=>`<img src="${p}" alt="CV">`).join("")}</div><a class="cta p cvb" href="${CV.file}" download>${t?"PDF’yi tekrar indir":"Download the PDF again"}</a>`,true)});
 const ct=document.querySelector(".contact");
 ct.addEventListener("pointermove",e=>{const r=ct.getBoundingClientRect();ct.style.setProperty("--px",((e.clientX-r.left)/r.width-.5)*-26+"px");ct.style.setProperty("--py",((e.clientY-r.top)/r.height-.5)*-18+"px")});
 const doorIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("open");doorIO.unobserve(e.target)}}),{threshold:.08,rootMargin:"0px 0px -4% 0px"});
